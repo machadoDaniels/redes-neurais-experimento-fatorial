@@ -15,6 +15,8 @@ Uma MLP pequena é treinada para prever o preço mediano de casas na Califórnia
 
 Testar todas as combinações permite medir o efeito de cada decisão em 32 contextos diferentes e ver quais decisões dependem umas das outras.
 
+Além do weight decay, mais dois tipos de regularização são avaliados à parte: parada antecipada (seção 9) e dropout com $p$ = 0,1 e 0,2 (seção 10, 12 treinos a partir da melhor configuração).
+
 Notebook no Colab: https://colab.research.google.com/drive/1p95VuYPS9Buc42FJZMNu4mcyUwSAWEed
 
 Roteiro do vídeo: [roteiro.md](roteiro.md)
@@ -26,6 +28,7 @@ Roteiro do vídeo: [roteiro.md](roteiro.md)
 - O escalonador é o ganho mais confiável: melhora o resultado em 30 dos 32 contextos.
 - A pior escolha não é uma decisão isolada, é uma combinação: RMSProp com momentum 0,9 e learning rate 0,01 ocupa as 7 últimas posições, com redes que colapsam e passam a prever uma constante.
 - Em três das seis decisões, a média e a mediana do efeito têm sinais opostos. O efeito médio sozinho levaria a conclusões erradas.
+- Weight decay e dropout reduzem a diferença entre treino e validação, mas pioram o erro de validação (53,0 e 53,8 mil, contra 51,5 sem regularização). A rede é pequena e quase não sobreajusta.
 
 ![Efeito de cada decisão](figures/main_effects.png)
 
@@ -36,7 +39,7 @@ pip install -r requirements.txt
 jupyter notebook experimento_fatorial_daniel.ipynb
 ```
 
-Depois, executar todas as células. Não precisa de GPU: os 192 treinos levam cerca de 6 minutos em CPU. Os dados (menos de 1 MB) são baixados na primeira execução. Para uma execução de teste em menos de um minuto, mudar `FAST = False` para `FAST = True` na primeira célula de código.
+Depois, executar todas as células. Não precisa de GPU: os 204 treinos (192 do fatorial e 12 do dropout) levam de 4 a 6 minutos em CPU. Os dados (menos de 1 MB) são baixados na primeira execução. Para uma execução de teste em menos de um minuto, mudar `FAST = False` para `FAST = True` na primeira célula de código.
 
 O notebook já está salvo com todas as saídas, então dá para ler tudo direto no GitHub.
 
@@ -49,6 +52,7 @@ O notebook já está salvo com todas as saídas, então dá para ler tudo direto
 | `results/grid.csv` | As 64 configurações, com a média das sementes |
 | `results/main_effects.csv` | Efeito principal de cada decisão |
 | `results/interactions.csv` | Interação entre cada par de decisões |
+| `results/regularization.csv` | Comparação entre nenhuma regularização, weight decay e dropout |
 | `results/test.csv` | Métricas no conjunto de teste |
 | `figures/` | Os gráficos do notebook |
 
@@ -63,5 +67,6 @@ O notebook já está salvo com todas as saídas, então dá para ler tudo direto
 7. Efeito principal de cada decisão
 8. Interações
 9. Parada antecipada
-10. A melhor configuração no conjunto de teste
-11. Conclusões
+10. Um segundo tipo de regularização: dropout
+11. A melhor configuração no conjunto de teste
+12. Conclusões
