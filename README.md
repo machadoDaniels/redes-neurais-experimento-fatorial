@@ -17,7 +17,7 @@ Testar todas as combinações permite medir o efeito de cada decisão em 32 cont
 
 Além do weight decay, mais dois tipos de regularização são avaliados à parte: parada antecipada (seção 9) e dropout com $p$ = 0,1 e 0,2 (seção 10, 12 treinos a partir da melhor configuração).
 
-Notebook no Colab: https://colab.research.google.com/drive/1p95VuYPS9Buc42FJZMNu4mcyUwSAWEed
+Abrir no Colab: https://colab.research.google.com/github/machadoDaniels/redes-neurais-experimento-fatorial/blob/main/experimento_fatorial_daniel.ipynb
 
 Roteiro do vídeo: [roteiro.md](roteiro.md)
 
