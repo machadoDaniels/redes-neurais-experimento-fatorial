@@ -1,0 +1,16 @@
+par,interação
+Learning rate x Otimizador,-3.722515490869654
+Learning rate x Momentum,3.456838127300358
+Momentum x Otimizador,-2.5925504201857947
+Inicialização x Regularização,1.7094356166200804
+Learning rate x Escalonamento,-1.094924962278366
+Inicialização x Momentum,-0.8254129364064973
+Escalonamento x Momentum,-0.8038452029561007
+Escalonamento x Otimizador,0.7902677129637041
+Momentum x Regularização,-0.7666745678086997
+Inicialização x Otimizador,0.7432245534624897
+Inicialização x Learning rate,-0.6774991433161226
+Otimizador x Regularização,0.6105748072037755
+Learning rate x Regularização,-0.437162149767385
+Escalonamento x Regularização,-0.3427311163258189
+Inicialização x Escalonamento,-0.1090601740145658

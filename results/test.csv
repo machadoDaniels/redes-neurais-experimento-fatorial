@@ -1,0 +1,4 @@
+,RMSE,MAE,R2
+"MLP, melhor configuração (média)",51.917603,35.004696,0.7942943
+MLP (desvio entre sementes),0.38583878,0.539059,0.0030649018
+Regressão linear,70.57579,50.546333,0.61989415

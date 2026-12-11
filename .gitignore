@@ -1,0 +1,9 @@
+data/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+roteiro.md
+
+# notas locais da entrega
+atividade.md
+entrega.txt
